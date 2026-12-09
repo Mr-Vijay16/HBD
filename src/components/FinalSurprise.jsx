@@ -221,13 +221,13 @@ export default function FinalSurprise() {
             </motion.div>
 
             <p className="final-small-heading">
-              A LITTLE WISH FROM ME TO YOU
-            </p>
+  ONE LAST WISH FOR YOU
+</p>
 
-            <h1>
-              Happy Birthday,
-              <span> My Maha...❤️</span>
-            </h1>
+<h1>
+  Happy Birthday,
+  <span> My Favourite One 💗</span>
+</h1>
 
             <p className="final-love-message">
               I wish I could make every moment of your life

@@ -131,19 +131,19 @@ export default function Gallery({ onContinue, onStartMusic }) {
             <Sparkles size={28} className="music-sparkle" />
 
             <p className="gallery-subtitle">
-              A SPECIAL SONG FOR SOMEONE SPECIAL
-            </p>
+  PRESS PLAY, THIS ONE IS FOR YOU
+</p>
 
-            <h1>
-              This Melody
-              <br />
-              <span>Is For You, Maha!</span>
-            </h1>
+<h1>
+  A Little Song
+  <br />
+  <span>Made Of My Wishes 💗</span>
+</h1>
 
-            <p className="music-intro-description">
-              Before the memories begin, I have a little
-              melody waiting just for you.
-            </p>
+<p className="music-intro-description">
+  Before the memories begin, I want you to hear
+  something. Turn up the volume and smile for me.
+</p>
 
             <motion.button
               className="music-start-button"
@@ -157,8 +157,8 @@ export default function Gallery({ onContinue, onStartMusic }) {
             </motion.button>
 
             <p className="music-intro-footer">
-              Close your eyes and feel the music... 💗
-            </p>
+  Put your worries aside, just listen 💗
+</p>
           </motion.div>
         )}
 
@@ -183,8 +183,8 @@ export default function Gallery({ onContinue, onStartMusic }) {
               </h1>
 
               <p className="balloon-description">
-                Let's celebrate with some happiness and beautiful memories!
-              </p>
+  Pop the balloons and let the celebration begin! 🎈
+</p>
             </div>
 
             <div className="balloon-stage">
@@ -296,13 +296,13 @@ export default function Gallery({ onContinue, onStartMusic }) {
             </h1>
 
             <p className="gallery-description">
-              Some pictures capture more than just a moment.
-              They capture a smile, a feeling and a little bit of magic.
-            </p>
+  Every picture of you makes me smile.
+  Here are some of my favourites.
+</p>
 
             <div className="gallery-decoration">
               <Heart fill="#e879aa" color="#e879aa" size={18} />
-              <span>Little pieces of happiness</span>
+              <span>Memories I keep close</span>
               <Heart fill="#c28be8" color="#c28be8" size={18} />
             </div>
 
@@ -331,7 +331,7 @@ export default function Gallery({ onContinue, onStartMusic }) {
             </motion.button>
 
             <p className="gallery-footer">
-              Every picture has a little magic of its own 💗
+              Little moments, kept forever 💗
             </p>
           </motion.div>
         )}
