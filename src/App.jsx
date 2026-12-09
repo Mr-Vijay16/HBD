@@ -115,7 +115,7 @@ function BirthdayReveal({ onContinue }) {
         </motion.button>
 
         <p className="birthday-footer">
-          Someone made this little world just for you ❤️
+          A little world, endless love. ❤️
         </p>
       </motion.div>
     </section>

@@ -63,7 +63,7 @@ export default function Welcome({ onContinue }) {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 1, duration: 1 }}
         >
-          Hey, <span>Maha!</span>
+          Hey, <span>dear!</span>
         </motion.h1>
 
         <motion.div
