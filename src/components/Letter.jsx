@@ -33,6 +33,7 @@ export default function Letter({ onContinue }) {
         className="letter-heading"
         initial={{ opacity: 0, y: -25 }}
         animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, delay: 0.3 }}
       >
         <Sparkles size={28} />
 
@@ -51,7 +52,7 @@ export default function Letter({ onContinue }) {
 
       <div className="envelope-area">
 
-        {/* Decorative hearts */}
+        {/* Decorative hearts */} 
         {[1, 2, 3, 4, 5].map((heart) => (
           <motion.div
             key={heart}
@@ -79,7 +80,7 @@ export default function Letter({ onContinue }) {
               initial={{ scale: 0.6, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.8, opacity: 0, y: 50 }}
-              transition={{ type: "spring", stiffness: 100 }}
+              transition={{ type: "spring", stiffness: 80, delay: 1 }}
               onClick={() => setIsOpen(true)}
             >
               <motion.div
@@ -104,17 +105,25 @@ export default function Letter({ onContinue }) {
               </motion.div>
 
               <motion.button
-                className="open-letter-button"
-                whileHover={{ scale: 1.08 }}
-                whileTap={{ scale: 0.95 }}
+  className="open-letter-button"
+  initial={{ opacity: 0, y: 15 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ delay: 1.7, duration: 0.7 }}
+  whileHover={{ scale: 1.08 }}
+  whileTap={{ scale: 0.95 }}
               >
                 <Mail size={19} />
                 Open Your Letter
               </motion.button>
 
-              <p className="envelope-hint">
-                Tap the envelope to open your surprise 💌
-              </p>
+              <motion.p
+  className="envelope-hint"
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{ delay: 2.2, duration: 0.8 }}
+>
+  Tap the envelope to open your surprise 💌
+</motion.p>
             </motion.div>
           ) : (
             <motion.div

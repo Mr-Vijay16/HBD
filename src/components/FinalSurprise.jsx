@@ -88,6 +88,7 @@ export default function FinalSurprise() {
             className="final-heading"
             initial={{ opacity: 0, y: -30 }}
             animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.3 }}
           >
             <Sparkles size={30} />
 
@@ -108,7 +109,7 @@ export default function FinalSurprise() {
             className="birthday-cake-container"
             initial={{ opacity: 0, scale: 0.5, y: 60 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 1, type: "spring" }}
+            transition={{ type: "spring", stiffness: 70, delay: 0.9 }}
           >
             <motion.div
               className="cake-sparkle"
@@ -165,7 +166,7 @@ export default function FinalSurprise() {
             className="wish-instruction"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 1 }}
+            transition={{ delay: 2, duration: 0.8 }}
           >
             <Heart fill="#e879aa" color="#e879aa" size={18} />
             Make a wish from your heart
@@ -173,11 +174,14 @@ export default function FinalSurprise() {
           </motion.div>
 
           <motion.button
-            className="make-wish-button"
-            onClick={blowCandles}
-            whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.93 }}
-          >
+  className="make-wish-button"
+  onClick={blowCandles}
+  initial={{ opacity: 0, y: 20 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ delay: 2.6, duration: 0.7 }}
+  whileHover={{ scale: 1.08 }}
+  whileTap={{ scale: 0.93 }}
+>
             <Sparkles size={19} />
             Blow the Candles
           </motion.button>
@@ -246,8 +250,8 @@ export default function FinalSurprise() {
 
               <br /><br />
 
-              Today, tomorrow and every day,
-              you deserve all the happiness in this world.
+              I hope this year brings you everything you wish for,
+              and a few surprises you didn't expect.
             </p>
 
             <motion.div

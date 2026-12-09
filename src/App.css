@@ -2138,3 +2138,121 @@ body {
 .days-counter { font-family: 'Dancing Script', cursive; font-size: 26px; color: #b85e94; margin: 6px 0 12px; }
 .burst-layer { position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
 .burst-piece { position: absolute; left: 50%; top: 45%; }
+
+/* ===== REMOVE BLUE TAP / SELECTION FLASH ON MOBILE ===== */
+*,
+*::before,
+*::after {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.envelope-wrapper,
+.envelope-wrapper *,
+.envelope-area button,
+.reason-card,
+.lightbox button {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  outline: none;
+}
+
+.envelope-wrapper:focus,
+.envelope-wrapper:focus-visible,
+.envelope-area button:focus,
+.envelope-area button:focus-visible {
+  outline: none;
+}
+
+/* Keep the floating Play Song button from covering content */
+.final-surprise {
+  padding-bottom: 130px;
+}
+
+/* Reasons: two cards per row on phones */
+@media (max-width: 600px) {
+  .reasons-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .reason-card {
+    min-height: 130px;
+    font-size: 19px;
+    padding: 12px;
+  }
+}
+/* ===== REASONS: FLIP CARDS + READABLE FONT ===== */
+.reason-card {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  display: block;
+  position: relative;
+  height: 100%;
+  min-height: 150px;
+  perspective: 900px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.reason-card.open {
+  background: none;
+}
+
+.reason-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 150px;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.reason-card.open .reason-inner {
+  transform: rotateY(180deg);
+}
+
+.reason-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 14px;
+  border: 2px solid #f3b3d4;
+  border-radius: 20px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 8px 25px rgba(210, 105, 165, 0.15);
+}
+
+.reason-front {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.reason-front small {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #a16c99;
+}
+
+.reason-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(135deg, #ffffff, #ffe5f0);
+  color: #6b2a58;
+  font-size: 14.5px;
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.reason-card.open .reason-back {
+  animation: reasonGlow 1.6s ease-out 0.5s 1;
+}
+
+@keyframes reasonGlow {
+  0%   { box-shadow: 0 0 0 0 rgba(232, 121, 170, 0.6); }
+  100% { box-shadow: 0 0 0 22px rgba(232, 121, 170, 0); }
+}

@@ -23,6 +23,12 @@ const balloons = [
   { id: 8, color: "#f6d28b", x: "89%", delay: 0.2 },
 ];
 
+const fadeUp = (delay) => ({
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  transition: { delay, duration: 0.8 },
+});
+
 function PhotoCard({ photo, index, onOpen }) {
   const [imageError, setImageError] = useState(false);
 
@@ -130,24 +136,25 @@ export default function Gallery({ onContinue, onStartMusic }) {
 
             <Sparkles size={28} className="music-sparkle" />
 
-            <p className="gallery-subtitle">
+            <motion.p className="gallery-subtitle" {...fadeUp(0.5)}>
   PRESS PLAY, THIS ONE IS FOR YOU
-</p>
+</motion.p>
 
-<h1>
+<motion.h1 {...fadeUp(0.9)}>
   A Little Song
   <br />
   <span>Made Of My Wishes 💗</span>
-</h1>
+</motion.h1>
 
-<p className="music-intro-description">
+<motion.p className="music-intro-description" {...fadeUp(1.3)}>
   Before the memories begin, I want you to hear
   something. Turn up the volume and smile for me.
-</p>
+</motion.p>
 
             <motion.button
               className="music-start-button"
               onClick={startMusic}
+              {...fadeUp(1.7)}
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -156,9 +163,9 @@ export default function Gallery({ onContinue, onStartMusic }) {
               <Music2 size={20} />
             </motion.button>
 
-            <p className="music-intro-footer">
+            <motion.p className="music-intro-footer" {...fadeUp(2.2)}>
   Put your worries aside, just listen 💗
-</p>
+</motion.p>
           </motion.div>
         )}
 
