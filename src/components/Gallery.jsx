@@ -152,7 +152,7 @@ export default function Gallery({ onContinue, onStartMusic }) {
               whileTap={{ scale: 0.95 }}
             >
               <Play size={21} fill="white" />
-              Play Our Special Song
+              Play Special Song
               <Music2 size={20} />
             </motion.button>
 

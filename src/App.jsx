@@ -318,7 +318,7 @@ function App() {
             {isPlaying ? (
               <>
                 <Music size={18} />
-                Pause Our Song
+                Pause Song
                 <span className="music-bars playing">
                   <i /><i /><i /><i />
                 </span>
@@ -326,7 +326,7 @@ function App() {
             ) : (
               <>
                 <Music2 size={18} />
-                Play Our Song
+                Play Song
               </>
             )}
           </button>
