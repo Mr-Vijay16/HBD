@@ -23,9 +23,9 @@ export default function Reasons({ onContinue }) {
       >
         <Sparkles size={28} />
         <p>TAP EACH HEART</p>
-        <h1>
-          Reasons You Are <span>Special 💗</span>
-        </h1>
+          <h1>
+            Things I Love <span>About You 💗</span>
+          </h1>
       </motion.div>
 
       <div className="reasons-grid">

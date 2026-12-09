@@ -14,12 +14,13 @@ export default function Letter({ onContinue }) {
 
   const wishes = [
     "Happy Birthday, my dear Maha! ❤️",
-    "Today is a very special day because someone as beautiful as you came into this world.",
-    "I may not always have the perfect words to express what you mean to me, but I want you to know how special you are.",
-    "Your smile makes ordinary moments beautiful. Your happiness means more than words can explain.",
-    "I wish you endless happiness, good health, success and all the beautiful things your heart dreams of.",
-    "May every new day bring you reasons to smile, and may all your dreams come true.",
-    "No matter how many birthdays come and go, I hope you always keep that beautiful smile.",
+    "We don't get to spend much time together, but somehow the little time we do have means a lot to me.",
+    "Most of our moments are just us on a bike ride, nothing fancy. But those rides are some of my favourite parts of my days.",
+    "My most beautiful memory is the day I came to pick you up after your NEET exam. You were tired, and I was just happy to see you come out. That day, I felt really proud of you.",
+    "I know how hard you've worked, and I know there are still many long days ahead on your way to becoming a doctor. I truly believe you will make it.",
+    "Today, I just want you to rest, smile, and feel special. You deserve it.",
+    "I wish you good health, a peaceful mind, and success in everything you dream of.",
+    "Thank you for being you, Maha. Happy Birthday. 💗",
   ];
 
   return (
@@ -38,8 +39,8 @@ export default function Letter({ onContinue }) {
         <p>A LITTLE MESSAGE FROM MY HEART</p>
 
         <h1>
-          A Letter For
-          <span> My Maha 💗</span>
+           A Few Words
+          <span>From My Heart💗</span>
         </h1>
 
         <p className="letter-subtitle">
@@ -97,8 +98,8 @@ export default function Letter({ onContinue }) {
                 </div>
 
                 <div className="envelope-name">
-                  <span>For My</span>
-                  <strong>Maha ❤️</strong>
+                  <span>To my</span>
+                  <strong>Dear 💖</strong>
                 </div>
               </motion.div>
 
@@ -162,7 +163,7 @@ export default function Letter({ onContinue }) {
                 transition={{ delay: 5 }}
               >
                 <p>With lots of love,</p>
-                <h3>Someone who wishes you endless happiness ❤️</h3>
+                <h3>Your Rapido boy 🏍️💗</h3>
               </motion.div>
 
               <div className="letter-bottom-decoration">

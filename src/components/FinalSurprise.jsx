@@ -226,7 +226,7 @@ export default function FinalSurprise() {
 
             <h1>
               Happy Birthday,
-              <span> My Maha! ❤️</span>
+              <span> My Maha...❤️</span>
             </h1>
 
             <p className="final-love-message">

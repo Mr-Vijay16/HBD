@@ -28,10 +28,10 @@ export const PHOTOS = [
 // New screen: "Reasons you're special". Replace with real, personal reasons –
 // inside jokes and tiny details make this the most loved part.
 export const REASONS = [
-  "Your smile can fix my worst day.",
-  "The way you care about the little things.",
-  "Your laugh – I could listen to it forever.",
-  "You make ordinary moments feel special.",
-  "You are kind, even when nobody is watching.",
-  "Simply because you are you.",
+  "I like you so much, and I don't even know why. I just do.",
+  "I love every single bike ride with you.",
+  "You work so hard, and I really admire your dedication.",
+  "You are going to be a great doctor one day.",
+  "One day you will make your parents so proud.",
+  "Our phone calls make my whole day special.",
 ];

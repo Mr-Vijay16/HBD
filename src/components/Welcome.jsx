@@ -113,7 +113,7 @@ export default function Welcome({ onContinue }) {
           animate={{ opacity: [0.4, 1, 0.4] }}
           transition={{ duration: 3, repeat: Infinity }}
         >
-          Made with ❤️ just for you
+          Made with 💝 just for you
         </motion.p>
       </motion.div>
     </section>

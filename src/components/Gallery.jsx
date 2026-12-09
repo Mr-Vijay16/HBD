@@ -178,8 +178,8 @@ export default function Gallery({ onContinue, onStartMusic }) {
               <p>A LITTLE SURPRISE FOR YOU</p>
 
               <h1>
-                Ready for some
-                <span> Magic, Maha?</span>
+                Are you ready for the
+                <span> Magic?</span>
               </h1>
 
               <p className="balloon-description">
@@ -290,9 +290,9 @@ export default function Gallery({ onContinue, onStartMusic }) {
             </p>
 
             <h1>
-              Beautiful Moments
+              Some beautiful memories
               <br />
-              <span>Of Maha ❤️</span>
+              <span>made just for you 💗</span>
             </h1>
 
             <p className="gallery-description">
