@@ -1,0 +1,374 @@
+import { useState } from "react";
+import { PHOTOS, asset } from "../config";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Heart,
+  Music2,
+  Music,
+  Sparkles,
+  ArrowRight,
+  Camera,
+  PartyPopper,
+  Play,
+} from "lucide-react";
+
+const balloons = [
+  { id: 1, color: "#ff80b5", x: "5%", delay: 0 },
+  { id: 2, color: "#b99aff", x: "17%", delay: 0.2 },
+  { id: 3, color: "#ffcfdf", x: "29%", delay: 0.4 },
+  { id: 4, color: "#a6d9f5", x: "41%", delay: 0.1 },
+  { id: 5, color: "#ffc5a1", x: "53%", delay: 0.5 },
+  { id: 6, color: "#d8a6f5", x: "65%", delay: 0.3 },
+  { id: 7, color: "#ff91c8", x: "77%", delay: 0.6 },
+  { id: 8, color: "#f6d28b", x: "89%", delay: 0.2 },
+];
+
+function PhotoCard({ photo, index, onOpen }) {
+  const [imageError, setImageError] = useState(false);
+
+  return (
+    <motion.div
+      className="polaroid-card"
+      initial={{
+        opacity: 0,
+        y: 100,
+        scale: 0.3,
+        rotate: 0,
+      }}
+      animate={{
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        rotate: photo.rotation,
+      }}
+      transition={{
+        type: "spring",
+        stiffness: 85,
+        damping: 12,
+        delay: index * 0.3,
+      }}
+      onClick={() => onOpen(photo)}
+      style={{ cursor: "zoom-in" }}
+      whileHover={{
+        scale: 1.07,
+        rotate: 0,
+        y: -10,
+        zIndex: 5,
+      }}
+    >
+      <div className="photo-frame">
+        {!imageError ? (
+          <img
+            src={asset(photo.file)}
+            alt={`Maha memory ${index + 1}`}
+            onError={() => setImageError(true)}
+          />
+        ) : (
+          <div className="empty-photo">
+            <Camera size={35} />
+            <span>Add Maha's Photo</span>
+            <small>{`maha${index + 1}.jpg`}</small>
+          </div>
+        )}
+      </div>
+
+      <div className="polaroid-caption">
+        {photo.caption}
+        <Heart size={14} fill="#e879aa" color="#e879aa" />
+      </div>
+    </motion.div>
+  );
+}
+
+export default function Gallery({ onContinue, onStartMusic }) {
+  const [stage, setStage] = useState("music");
+  const [openPhoto, setOpenPhoto] = useState(null);
+
+  const startMusic = async () => {
+    // Never get stuck here: move on whether or not the audio started.
+    await onStartMusic();
+    setStage("balloons");
+  };
+
+  const popBalloons = () => {
+    if (stage !== "balloons") return;
+
+    setStage("explosion");
+
+    setTimeout(() => {
+      setStage("photos");
+    }, 1300);
+  };
+
+  return (
+    <section className="gallery-screen">
+
+
+      <div className="gallery-glow gallery-glow-one" />
+      <div className="gallery-glow gallery-glow-two" />
+
+      <AnimatePresence mode="wait">
+
+        {/* STAGE 1: MUSIC FIRST */}
+
+        {stage === "music" && (
+          <motion.div
+            key="music"
+            className="music-intro"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 1.1 }}
+            transition={{ duration: 0.8 }}
+          >
+            <motion.div
+              className="music-heart"
+              animate={{ scale: [1, 1.15, 1] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+            >
+              <Heart size={65} fill="#ed78b4" color="#ed78b4" />
+            </motion.div>
+
+            <Sparkles size={28} className="music-sparkle" />
+
+            <p className="gallery-subtitle">
+              A SPECIAL SONG FOR SOMEONE SPECIAL
+            </p>
+
+            <h1>
+              This Melody
+              <br />
+              <span>Is For You, Maha!</span>
+            </h1>
+
+            <p className="music-intro-description">
+              Before the memories begin, I have a little
+              melody waiting just for you.
+            </p>
+
+            <motion.button
+              className="music-start-button"
+              onClick={startMusic}
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Play size={21} fill="white" />
+              Play Our Special Song
+              <Music2 size={20} />
+            </motion.button>
+
+            <p className="music-intro-footer">
+              Close your eyes and feel the music... 💗
+            </p>
+          </motion.div>
+        )}
+
+        {/* STAGE 2: BALLOONS */}
+
+        {stage === "balloons" && (
+          <motion.div
+            key="balloons"
+            className="balloon-intro"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, scale: 1.1 }}
+          >
+            <div className="balloon-heading">
+              <Sparkles size={30} />
+
+              <p>A LITTLE SURPRISE FOR YOU</p>
+
+              <h1>
+                Ready for some
+                <span> Magic, Maha?</span>
+              </h1>
+
+              <p className="balloon-description">
+                Let's celebrate with some happiness and beautiful memories!
+              </p>
+            </div>
+
+            <div className="balloon-stage">
+              {balloons.map((balloon) => (
+                <motion.div
+                  key={balloon.id}
+                  className="balloon-position"
+                  style={{ left: balloon.x }}
+                  initial={{ y: 450, opacity: 0 }}
+                  animate={{
+                    y: [0, -20, 0],
+                    opacity: 1,
+                    rotate: [0, 8, -8, 0],
+                  }}
+                  transition={{
+                    y: {
+                      duration: 2.5,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                      delay: balloon.delay,
+                    },
+                    rotate: {
+                      duration: 3,
+                      repeat: Infinity,
+                      delay: balloon.delay,
+                    },
+                    opacity: { duration: 0.7, delay: balloon.delay },
+                  }}
+                >
+                  <div
+                    className="balloon-shape"
+                    style={{
+                      background: `radial-gradient(circle at 30% 25%, white, ${balloon.color} 35%, ${balloon.color})`,
+                    }}
+                  />
+                  <div className="balloon-string" />
+                </motion.div>
+              ))}
+            </div>
+
+            <motion.button
+              className="pop-button"
+              onClick={popBalloons}
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.92 }}
+            >
+              <PartyPopper size={20} />
+              Pop the Balloons!
+              <Heart size={18} fill="white" />
+            </motion.button>
+          </motion.div>
+        )}
+
+        {/* STAGE 3: EXPLOSION */}
+
+        {stage === "explosion" && (
+          <motion.div
+            key="explosion"
+            className="explosion-screen"
+            initial={{ opacity: 0, scale: 0.5 }}
+            animate={{ opacity: 1, scale: 1 }}
+          >
+            <motion.div
+              animate={{
+                scale: [0.5, 1.5, 1],
+                rotate: [0, 15, -15, 0],
+              }}
+              transition={{ duration: 1 }}
+            >
+              <PartyPopper size={90} color="#e879aa" />
+            </motion.div>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+            >
+              Surprise, Maha! 💗
+            </motion.h1>
+
+            <p>Your beautiful memories are waiting...</p>
+
+            <div className="explosion-sparkles">✨ 💖 ✨ 🎉 ✨</div>
+          </motion.div>
+        )}
+
+        {/* STAGE 4: EIGHT PHOTOS */}
+
+        {stage === "photos" && (
+          <motion.div
+            key="photos"
+            className="gallery-content"
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <div className="gallery-heading-icon">
+              <Sparkles size={30} />
+            </div>
+
+            <p className="gallery-subtitle">
+              A COLLECTION OF BEAUTIFUL MOMENTS
+            </p>
+
+            <h1>
+              Beautiful Moments
+              <br />
+              <span>Of Maha ❤️</span>
+            </h1>
+
+            <p className="gallery-description">
+              Some pictures capture more than just a moment.
+              They capture a smile, a feeling and a little bit of magic.
+            </p>
+
+            <div className="gallery-decoration">
+              <Heart fill="#e879aa" color="#e879aa" size={18} />
+              <span>Little pieces of happiness</span>
+              <Heart fill="#c28be8" color="#c28be8" size={18} />
+            </div>
+
+            <div className="polaroid-grid eight-photos">
+              {PHOTOS.map((photo, index) => (
+                <PhotoCard
+                  key={photo.id}
+                  photo={photo}
+                  index={index}
+                  onOpen={setOpenPhoto}
+                />
+              ))}
+            </div>
+
+            <motion.button
+              className="gallery-continue"
+              onClick={onContinue}
+              initial={{ opacity: 0, y: 25 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 2.8 }}
+              whileHover={{ scale: 1.06 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              Next Surprise
+              <ArrowRight size={19} />
+            </motion.button>
+
+            <p className="gallery-footer">
+              Every picture has a little magic of its own 💗
+            </p>
+          </motion.div>
+        )}
+
+      </AnimatePresence>
+
+      {/* PHOTO LIGHTBOX */}
+
+      <AnimatePresence>
+        {openPhoto && (
+          <motion.div
+            className="lightbox"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setOpenPhoto(null)}
+          >
+            <motion.figure
+              initial={{ scale: 0.8, y: 30 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.8, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <img src={asset(openPhoto.file)} alt={openPhoto.caption} />
+              <figcaption>{openPhoto.caption} 💗</figcaption>
+              <button onClick={() => setOpenPhoto(null)}>Close ✕</button>
+            </motion.figure>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* MUSIC CONTROL AFTER MUSIC STARTS */}
+
+      
+
+      
+
+    </section>
+  );
+}

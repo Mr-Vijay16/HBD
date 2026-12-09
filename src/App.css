@@ -1,0 +1,2140 @@
+
+.app-container,
+.screen-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.screen-wrapper {
+  position: relative;
+}
+
+/* BIRTHDAY SCREEN */
+
+.birthday-screen {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 45px 20px;
+
+  background:
+    radial-gradient(circle at 15% 20%, #ffe0ef, transparent 40%),
+    radial-gradient(circle at 85% 75%, #d8c4ff, transparent 45%),
+    linear-gradient(135deg, #fce4ec, #eadcff, #ffe5f0);
+}
+
+.birthday-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 850px;
+  text-align: center;
+}
+
+.birthday-top-icon {
+  display: flex;
+  justify-content: center;
+  color: #b86caa;
+  margin-bottom: 22px;
+}
+
+.birthday-label {
+  color: #a16c99;
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.birthday-content h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(48px, 9vw, 88px);
+  line-height: 1.25;
+  font-weight: 700;
+  color: #815080;
+}
+
+.birthday-content h1 span {
+  color: #e76ca9;
+  text-shadow: 0 5px 20px #f5a9d5;
+}
+
+.birthday-cake {
+  margin: 15px auto 20px;
+  position: relative;
+}
+
+.cake-emoji {
+  font-size: clamp(90px, 16vw, 145px);
+  filter: drop-shadow(0 15px 15px #d48bc755);
+}
+
+.cake-sparkles {
+  color: #c06fa9;
+  font-size: 20px;
+  margin-top: -5px;
+}
+
+.birthday-content h2 {
+  color: #a45291;
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(28px, 5vw, 42px);
+  margin: 15px 0;
+}
+
+.birthday-description {
+  max-width: 580px;
+  margin: 0 auto;
+  color: #805e83;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.birthday-hearts {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 17px;
+  margin: 25px 0;
+}
+
+.continue-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 16px 30px;
+  border: none;
+  border-radius: 50px;
+
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+
+  background: linear-gradient(135deg, #ee79b5, #b77de8);
+  box-shadow: 0 10px 30px #d77bbd66;
+
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+.continue-button:hover {
+  box-shadow: 0 12px 40px #c66bbd99;
+}
+
+.birthday-footer {
+  color: #a16e9b;
+  font-family: 'Dancing Script', cursive;
+  font-size: 22px;
+  margin-top: 30px;
+}
+
+/* BACKGROUND GLOW */
+
+.birthday-glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.glow-one {
+  background: #ff8fc7;
+  top: -100px;
+  left: -100px;
+}
+
+.glow-two {
+  background: #a78bfa;
+  bottom: -100px;
+  right: -100px;
+}
+
+/* CONFETTI */
+
+.confetti-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: 0;
+  width: 9px;
+  height: 15px;
+  border-radius: 3px;
+}
+
+/* UPCOMING GALLERY PLACEHOLDER */
+
+.placeholder-screen {
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  padding: 25px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+
+  background: linear-gradient(135deg, #fce4ec, #eadcff);
+  color: #a45291;
+}
+
+.placeholder-screen h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(40px, 8vw, 70px);
+}
+
+.placeholder-screen p {
+  font-size: 15px;
+  color: #805e83;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+  .birthday-screen {
+    padding: 35px 18px;
+  }
+
+  .birthday-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .birthday-description {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .continue-button {
+    padding: 14px 22px;
+    font-size: 12px;
+  }
+
+  .birthday-footer {
+    font-size: 19px;
+  }
+}
+
+/* WELCOME SCREEN */
+
+.welcome {
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+
+  background:
+    radial-gradient(circle at 20% 20%, #ffe2f0, transparent 40%),
+    radial-gradient(circle at 80% 80%, #dcd0ff, transparent 45%),
+    linear-gradient(135deg, #fce4ec, #eadcff, #ffe5f0);
+}
+
+.welcome::before,
+.welcome::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.welcome::before {
+  background: #ff8fc7;
+  top: -100px;
+  left: -100px;
+}
+
+.welcome::after {
+  background: #a78bfa;
+  bottom: -100px;
+  right: -100px;
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  width: 100%;
+  text-align: center;
+}
+
+.sparkle-icon {
+  display: flex;
+  justify-content: center;
+  color: #bd65ac;
+  margin-bottom: 25px;
+}
+
+.welcome-subtitle {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: #a05b8b;
+  margin-bottom: 15px;
+}
+
+.welcome h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(65px, 12vw, 105px);
+  font-weight: 700;
+  color: #754b82;
+  line-height: 1.2;
+}
+
+.welcome h1 span {
+  color: #ec6ca9;
+  text-shadow: 0 5px 25px #ffafd4;
+}
+
+.heart-divider {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.welcome h2 {
+  font-size: clamp(25px, 5vw, 42px);
+  line-height: 1.5;
+  color: #704d7d;
+  font-weight: 600;
+}
+
+.welcome h2 span {
+  color: #d65c9b;
+}
+
+.welcome-description {
+  max-width: 450px;
+  margin: 18px auto 30px;
+  color: #805e83;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.surprise-button {
+  border: none;
+  border-radius: 50px;
+  padding: 16px 30px;
+  background: linear-gradient(135deg, #ef79b3, #b67be8);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  cursor: pointer;
+  box-shadow: 0 10px 30px #d77bbd66;
+}
+
+.welcome-footer {
+  margin-top: 35px;
+  color: #a16e9b;
+  font-family: 'Dancing Script', cursive;
+  font-size: 23px;
+}
+
+.floating-hearts {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .welcome-subtitle {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .welcome-description {
+    font-size: 13px;
+  }
+
+  .surprise-button {
+    padding: 14px 22px;
+    font-size: 12px;
+  }
+}
+
+/* =================================
+   MAHA'S MEMORIES GALLERY
+================================= */
+
+.gallery-screen {
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 75px 20px;
+
+  background:
+    radial-gradient(circle at 15% 15%, #ffe0ef, transparent 38%),
+    radial-gradient(circle at 85% 80%, #d9c7ff, transparent 45%),
+    linear-gradient(135deg, #fff0f6, #eee5ff, #ffe6f1);
+}
+
+.gallery-content {
+  width: 100%;
+  max-width: 1050px;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.gallery-heading-icon {
+  display: flex;
+  justify-content: center;
+  color: #bb76b3;
+  margin-bottom: 20px;
+}
+
+.gallery-subtitle {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #a16b99;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.gallery-content h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(43px, 8vw, 75px);
+  line-height: 1.2;
+  color: #80517f;
+}
+
+.gallery-content h1 span {
+  color: #e477ac;
+  text-shadow: 0 5px 20px #f5afd4;
+}
+
+.gallery-description {
+  max-width: 600px;
+  margin: 20px auto;
+  color: #856985;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.gallery-decoration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  color: #ae71a2;
+  font-family: 'Dancing Script', cursive;
+  font-size: 23px;
+  margin: 25px 0 45px;
+}
+
+/* POLAROID GRID */
+
+.polaroid-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+  align-items: center;
+  margin: 20px auto 45px;
+  max-width: 1000px;
+}
+
+.polaroid-card {
+  position: relative;
+  padding: 12px 12px 20px;
+  background: #fffdfd;
+  border-radius: 5px;
+  box-shadow: 0 12px 30px #8d659733;
+  transform-origin: center;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+.polaroid-card:hover {
+  box-shadow: 0 20px 40px #9564aa55;
+}
+
+.photo-frame {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f9d9eb, #e8d9ff);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.empty-photo {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #a36a9d;
+  padding: 10px;
+  text-align: center;
+}
+
+.empty-photo span {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.empty-photo small {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.polaroid-caption {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin-top: 17px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 20px;
+  color: #86577e;
+}
+
+/* MUSIC PLAYER */
+
+.music-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+
+  border: 1px solid #e9b7d8;
+  border-radius: 50px;
+  padding: 15px 25px;
+
+  color: #a2528c;
+  background: #ffffffa6;
+  backdrop-filter: blur(10px);
+
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  box-shadow: 0 8px 25px #bd83b833;
+}
+
+.music-bars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+}
+
+.music-bars i {
+  display: block;
+  width: 3px;
+  height: 5px;
+  border-radius: 5px;
+  background: #d875b0;
+}
+
+.music-bars.playing i {
+  animation: musicWave 0.7s ease-in-out infinite alternate;
+}
+
+.music-bars.playing i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.music-bars.playing i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.music-bars.playing i:nth-child(4) {
+  animation-delay: 0.1s;
+}
+
+@keyframes musicWave {
+  from {
+    height: 4px;
+  }
+  to {
+    height: 19px;
+  }
+}
+
+.music-note {
+  color: #a17b9e;
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+/* CONTINUE BUTTON */
+
+.gallery-continue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  margin: 35px auto 0;
+  padding: 15px 30px;
+
+  border: none;
+  border-radius: 50px;
+
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+
+  background: linear-gradient(135deg, #ee79b5, #b77de8);
+  box-shadow: 0 10px 30px #d77bbd66;
+
+  cursor: pointer;
+}
+
+.gallery-footer {
+  margin-top: 30px;
+  color: #a16e9b;
+  font-family: 'Dancing Script', cursive;
+  font-size: 23px;
+}
+
+/* GALLERY BACKGROUND */
+
+.gallery-glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.gallery-glow-one {
+  background: #ff91c8;
+  top: -100px;
+  left: -100px;
+}
+
+.gallery-glow-two {
+  background: #ad91fa;
+  bottom: -100px;
+  right: -100px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+  .polaroid-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 550px;
+    gap: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-screen {
+    padding: 55px 18px;
+  }
+
+  .gallery-subtitle {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .gallery-description {
+    font-size: 12px;
+  }
+
+  .gallery-decoration {
+    font-size: 19px;
+    margin-bottom: 30px;
+  }
+
+  .polaroid-grid {
+    gap: 16px;
+  }
+
+  .polaroid-card {
+    padding: 8px 8px 14px;
+  }
+
+  .polaroid-caption {
+    font-size: 16px;
+  }
+
+  .empty-photo span {
+    font-size: 10px;
+  }
+
+  .music-button {
+    padding: 13px 17px;
+    font-size: 11px;
+  }
+}
+
+/* =====================================
+   MAGICAL BALLOON PHOTO REVEAL
+===================================== */
+
+.balloon-intro {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 950px;
+  min-height: 650px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  padding: 35px 15px 100px;
+}
+
+.balloon-heading {
+  position: relative;
+  z-index: 3;
+  color: #b36caa;
+}
+
+.balloon-heading > svg {
+  margin-bottom: 15px;
+}
+
+.balloon-heading > p:first-of-type {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+.balloon-heading h1 {
+  margin-top: 15px;
+  color: #815080;
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(38px, 7vw, 65px);
+  line-height: 1.2;
+}
+
+.balloon-heading h1 span {
+  display: block;
+  color: #e477ac;
+}
+
+.balloon-heading .balloon-description {
+  margin: 15px auto;
+  max-width: 450px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #896b91;
+}
+
+/* BALLOON STAGE */
+
+.balloon-stage {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  margin-top: 10px;
+}
+
+.balloon-position {
+  position: absolute;
+  top: 20px;
+  width: clamp(48px, 8vw, 82px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.balloon-shape {
+  width: 100%;
+  aspect-ratio: 0.78;
+  border-radius: 50% 50% 46% 46%;
+  position: relative;
+
+  box-shadow:
+    inset -9px -10px 15px #00000012,
+    0 10px 20px #b77bb333;
+}
+
+.balloon-shape::before {
+  content: "";
+  position: absolute;
+  width: 20%;
+  height: 45%;
+  top: 13%;
+  left: 17%;
+  border-radius: 50%;
+  background: #ffffff80;
+  filter: blur(4px);
+}
+
+.balloon-shape::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 42%;
+  width: 16%;
+  height: 12px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.balloon-string {
+  height: 90px;
+  width: 1px;
+  background: #ad80a9;
+  opacity: 0.6;
+}
+
+/* POP BUTTON */
+
+.pop-button {
+  position: relative;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 16px 30px;
+  border: none;
+  border-radius: 50px;
+
+  background: linear-gradient(135deg, #ee79b5, #b77de8);
+  color: white;
+
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  box-shadow: 0 10px 35px #d77bbd66;
+}
+
+.pop-button:hover {
+  box-shadow: 0 12px 40px #d77bbd99;
+}
+
+.explosion-message {
+  position: relative;
+  z-index: 5;
+  margin-top: 15px;
+  color: #d65c9b;
+  font-family: 'Dancing Script', cursive;
+  font-size: 40px;
+}
+
+/* MUSIC CONTROL POSITION */
+
+.gallery-music-control {
+  position: absolute;
+  z-index: 10;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.gallery-music-control .music-note {
+  margin-top: 8px;
+}
+
+/* GALLERY CONTENT */
+
+.gallery-content {
+  padding-bottom: 125px;
+}
+
+.gallery-continue {
+  position: relative;
+  z-index: 5;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .balloon-intro {
+    min-height: 590px;
+    padding-top: 55px;
+  }
+
+  .balloon-stage {
+    height: 260px;
+    margin-top: 25px;
+  }
+
+  .balloon-position {
+    width: 45px;
+  }
+
+  .balloon-string {
+    height: 65px;
+  }
+
+  .balloon-heading > p:first-of-type {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .pop-button {
+    padding: 14px 23px;
+    font-size: 12px;
+  }
+
+  .gallery-music-control {
+    bottom: 12px;
+  }
+
+  .gallery-music-control .music-note {
+    font-size: 10px;
+  }
+
+  .gallery-content {
+    padding-bottom: 140px;
+  }
+}
+
+/* =====================================
+   STAGE 1 - MUSIC INTRO
+===================================== */
+
+.music-intro {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 700px;
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px 100px;
+}
+
+.music-heart {
+  margin-bottom: 25px;
+  filter: drop-shadow(0 8px 20px #ec78b466);
+}
+
+.music-sparkle {
+  color: #bb76b3;
+  margin-bottom: 18px;
+}
+
+.music-intro h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(42px, 8vw, 75px);
+  color: #80517f;
+  line-height: 1.3;
+  margin-top: 20px;
+}
+
+.music-intro h1 span {
+  color: #e477ac;
+}
+
+.music-intro-description {
+  max-width: 450px;
+  color: #856985;
+  line-height: 1.9;
+  font-size: 14px;
+  margin: 20px auto 30px;
+}
+
+.music-start-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 17px 30px;
+  border: none;
+  border-radius: 50px;
+  color: white;
+  background: linear-gradient(135deg, #ef79b3, #b67be8);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 12px 35px #d77bbd66;
+}
+
+.music-intro-footer {
+  color: #a16e9b;
+  font-family: 'Dancing Script', cursive;
+  font-size: 23px;
+  margin-top: 35px;
+}
+
+/* =====================================
+   STAGE 2 - BALLOONS
+===================================== */
+
+.balloon-intro {
+  min-height: 680px;
+}
+
+.balloon-stage {
+  width: 100%;
+  max-width: 850px;
+  height: 320px;
+  position: relative;
+  margin: 15px auto;
+}
+
+.balloon-position {
+  position: absolute;
+  top: 20px;
+  width: clamp(45px, 8vw, 82px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.balloon-shape {
+  width: 100%;
+  aspect-ratio: 0.78;
+  border-radius: 50% 50% 46% 46%;
+  box-shadow:
+    inset -9px -10px 15px #00000012,
+    0 10px 20px #b77bb333;
+  position: relative;
+}
+
+.balloon-shape::before {
+  content: "";
+  position: absolute;
+  width: 20%;
+  height: 45%;
+  top: 13%;
+  left: 17%;
+  border-radius: 50%;
+  background: #ffffff80;
+  filter: blur(4px);
+}
+
+.balloon-shape::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 42%;
+  width: 16%;
+  height: 12px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.balloon-string {
+  height: 100px;
+  width: 1px;
+  background: #ad80a9;
+  opacity: 0.6;
+}
+
+.pop-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 30px;
+  border: none;
+  border-radius: 50px;
+  color: white;
+  background: linear-gradient(135deg, #ee79b5, #b77de8);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 35px #d77bbd66;
+}
+
+/* =====================================
+   STAGE 3 - EXPLOSION
+===================================== */
+
+.explosion-screen {
+  position: relative;
+  z-index: 3;
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  padding: 30px;
+}
+
+.explosion-screen h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(40px, 8vw, 75px);
+  color: #df70a9;
+}
+
+.explosion-screen p {
+  color: #80517f;
+  font-size: 15px;
+}
+
+.explosion-sparkles {
+  font-size: 30px;
+  margin-top: 15px;
+}
+
+/* =====================================
+   STAGE 4 - EIGHT PHOTOS
+===================================== */
+
+.eight-photos {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 1050px;
+  gap: 28px;
+  margin: 35px auto 45px;
+}
+
+.eight-photos .polaroid-card {
+  width: 100%;
+  min-width: 0;
+}
+
+.eight-photos .photo-frame {
+  aspect-ratio: 3 / 4;
+}
+
+.eight-photos .polaroid-caption {
+  font-size: 17px;
+}
+
+/* MUSIC CONTROL */
+
+.gallery-music-control {
+  position: fixed;
+  z-index: 20;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 95%;
+}
+
+.gallery-music-control .music-button {
+  white-space: nowrap;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+  .eight-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 550px;
+    gap: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .music-intro {
+    min-height: 80vh;
+  }
+
+  .balloon-intro {
+    min-height: 600px;
+  }
+
+  .balloon-stage {
+    height: 260px;
+  }
+
+  .balloon-position {
+    width: 42px;
+  }
+
+  .balloon-string {
+    height: 70px;
+  }
+
+  .eight-photos {
+    gap: 14px;
+  }
+
+  .eight-photos .polaroid-card {
+    padding: 8px 8px 14px;
+  }
+
+  .eight-photos .polaroid-caption {
+    font-size: 14px;
+  }
+
+  .gallery-music-control {
+    bottom: 10px;
+  }
+}
+
+/* ==================================
+   LOVE LETTER SECTION
+================================== */
+
+.letter-screen {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  padding: 55px 20px 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+  isolation: isolate;
+}
+
+.letter-glow {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.22;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.letter-glow-one {
+  background: #ff9acb;
+  top: 10%;
+  left: -120px;
+}
+
+.letter-glow-two {
+  background: #bd9bff;
+  bottom: 5%;
+  right: -120px;
+}
+
+.letter-heading {
+  text-align: center;
+  color: #a56da2;
+  max-width: 700px;
+  position: relative;
+  z-index: 2;
+}
+
+.letter-heading > svg {
+  margin-bottom: 15px;
+}
+
+.letter-heading > p:first-of-type {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+.letter-heading h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(42px, 7vw, 68px);
+  color: #80517f;
+  margin: 20px 0;
+}
+
+.letter-heading h1 span {
+  color: #e477ac;
+}
+
+.letter-subtitle {
+  color: #896b91;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+  position: relative;
+  width: 100%;
+  min-height: 510px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+}
+
+.envelope-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  z-index: 3;
+}
+
+.envelope {
+  position: relative;
+  width: min(340px, 80vw);
+  height: 220px;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 18px 22px #a879a744);
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #f5a9cc;
+  border-radius: 8px;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #f8c3db, #e99bc5);
+  clip-path: polygon(0 0, 50% 62%, 100% 0, 100% 100%, 0 100%);
+  z-index: 3;
+  border-radius: 8px;
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #fbd6e8, #e9a2ca);
+  clip-path: polygon(0 0, 100% 0, 50% 65%);
+  z-index: 4;
+}
+
+.envelope-seal {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 47%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e879aa, #bd70ce);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 15px #ad579b66;
+}
+
+.envelope-name {
+  position: absolute;
+  z-index: 5;
+  top: 70%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #965d91;
+}
+
+.envelope-name span {
+  font-family: 'Dancing Script', cursive;
+  font-size: 20px;
+}
+
+.envelope-name strong {
+  font-family: 'Dancing Script', cursive;
+  font-size: 26px;
+}
+
+/* ENVELOPE BUTTON */
+
+.open-letter-button,
+.letter-next-button {
+  margin-top: 35px;
+  padding: 15px 27px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #ef79b3, #b67be8);
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px #d77bbd55;
+}
+
+.envelope-hint {
+  margin-top: 15px;
+  font-family: 'Dancing Script', cursive;
+  color: #a16e9b;
+  font-size: 20px;
+}
+
+.floating-letter-heart {
+  position: absolute;
+  pointer-events: none;
+}
+
+.heart-1 { left: 15%; top: 25%; }
+.heart-2 { left: 80%; top: 20%; }
+.heart-3 { left: 20%; top: 70%; }
+.heart-4 { left: 78%; top: 75%; }
+.heart-5 { left: 50%; top: 10%; }
+
+/* LETTER PAPER */
+
+.love-letter-paper {
+  position: relative;
+  width: min(700px, 94vw);
+  padding: 45px 55px;
+  margin: 20px auto;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #fffdf8, #fff4f8);
+  border: 1px solid #f2d9e7;
+  box-shadow: 0 20px 70px #9f76b333;
+  color: #755471;
+  transform-origin: top center;
+}
+
+.letter-paper-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: #db83ae;
+  margin-bottom: 25px;
+}
+
+.letter-date {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #b47a9f;
+  margin-bottom: 25px;
+}
+
+.love-letter-paper h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 35px;
+  color: #d76da7;
+  margin-bottom: 25px;
+}
+
+.letter-message p {
+  font-size: 14px;
+  line-height: 2;
+  margin-bottom: 17px;
+  color: #795d79;
+}
+
+.letter-signature {
+  margin-top: 35px;
+  text-align: right;
+}
+
+.letter-signature p {
+  font-family: 'Dancing Script', cursive;
+  font-size: 22px;
+}
+
+.letter-signature h3 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 25px;
+  color: #d76da7;
+  margin-top: 8px;
+}
+
+.letter-bottom-decoration {
+  border-top: 1px dashed #eac5d9;
+  padding-top: 20px;
+  margin-top: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 19px;
+  color: #b47a9f;
+}
+
+.letter-next-button {
+  margin: 35px auto 0;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .letter-screen {
+    padding: 45px 12px 100px;
+  }
+
+  .envelope-area {
+    min-height: 430px;
+  }
+
+  .envelope {
+    height: 185px;
+  }
+
+  .love-letter-paper {
+    padding: 30px 22px;
+  }
+
+  .letter-message p {
+    font-size: 13px;
+  }
+
+  .letter-bottom-decoration {
+    font-size: 15px;
+    gap: 7px;
+  }
+
+  .letter-signature h3 {
+    font-size: 21px;
+  }
+}
+
+/* =================================
+   FINAL BIRTHDAY SURPRISE
+================================= */
+
+.final-surprise {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  padding: 70px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  isolation: isolate;
+}
+
+.final-glow {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.3;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.final-glow-one {
+  background: #ff9bcf;
+  top: 5%;
+  left: -130px;
+}
+
+.final-glow-two {
+  background: #b895ff;
+  bottom: 0;
+  right: -120px;
+}
+
+.final-heading {
+  max-width: 650px;
+  color: #a36c9c;
+  position: relative;
+  z-index: 2;
+}
+
+.final-heading > p:first-of-type {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-top: 15px;
+}
+
+.final-heading h1,
+.final-message h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(42px, 7vw, 68px);
+  color: #80517f;
+  margin: 20px 0;
+}
+
+.final-heading h1 span,
+.final-message h1 span {
+  color: #e477ac;
+}
+
+.final-heading > p:last-child {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #896b91;
+}
+
+/* CAKE */
+
+.birthday-cake-container {
+  position: relative;
+  width: min(340px, 85vw);
+  height: 300px;
+  margin: 35px auto 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  filter: drop-shadow(0 15px 18px #aa72a633);
+}
+
+.cake-sparkle {
+  position: absolute;
+  top: 0;
+  right: 5px;
+  font-size: 35px;
+}
+
+.birthday-candles {
+  display: flex;
+  gap: 28px;
+  position: absolute;
+  top: 30px;
+  z-index: 3;
+}
+
+.candle {
+  position: relative;
+  width: 13px;
+  height: 60px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    135deg,
+    #ffffff,
+    #ffffff 5px,
+    #f39cc6 5px,
+    #f39cc6 10px
+  );
+}
+
+.candle-flame {
+  position: absolute;
+  width: 15px;
+  height: 24px;
+  top: -27px;
+  left: -1px;
+  border-radius: 50% 50% 40% 40%;
+  background: linear-gradient(#fff6a4, #ffb33c, #ff7857);
+  box-shadow: 0 0 15px #ffb83f, 0 0 30px #ffc76b;
+  transform-origin: bottom;
+}
+
+.cake-top {
+  width: 230px;
+  height: 65px;
+  border-radius: 50% 50% 12px 12px;
+  background: linear-gradient(135deg, #ffe5f0, #f3b3d4);
+  border: 2px solid #ef9dc4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #b85e94;
+  font-family: 'Dancing Script', cursive;
+  font-size: 18px;
+  z-index: 2;
+}
+
+.cake-middle {
+  width: 265px;
+  height: 70px;
+  background: linear-gradient(135deg, #f5a5c9, #df79ad);
+  border-radius: 8px 8px 14px 14px;
+  border: 2px solid #e78ab9;
+  margin-top: -5px;
+}
+
+.cake-bottom {
+  width: 295px;
+  height: 65px;
+  background: linear-gradient(135deg, #e9a3ef, #bb83dc);
+  border-radius: 10px 10px 18px 18px;
+  margin-top: -5px;
+  border: 2px solid #c38bd9;
+}
+
+.cake-plate {
+  width: 330px;
+  height: 15px;
+  background: linear-gradient(white, #ead7ef);
+  border-radius: 50%;
+  margin-top: -2px;
+}
+
+.wish-instruction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #a36c9c;
+  font-family: 'Dancing Script', cursive;
+  font-size: 23px;
+  margin-top: 20px;
+}
+
+.make-wish-button {
+  margin-top: 30px;
+  padding: 16px 32px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #ef79b3, #b67be8);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px #d77bbd55;
+  position: relative;
+  z-index: 3;
+}
+
+/* FINAL MESSAGE */
+
+.final-message {
+  width: min(720px, 95vw);
+  position: relative;
+  z-index: 3;
+  padding: 25px 15px;
+}
+
+.celebration-icon {
+  color: #d879b2;
+  display: flex;
+  justify-content: center;
+}
+
+.final-hearts {
+  font-size: 25px;
+  margin: 20px 0;
+}
+
+.final-small-heading {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #a36c9c;
+}
+
+.final-message h1 {
+  line-height: 1.3;
+}
+
+.final-love-message {
+  max-width: 560px;
+  margin: 25px auto;
+  font-size: 15px;
+  line-height: 2;
+  color: #806581;
+}
+
+.final-love {
+  margin: 25px 0;
+}
+
+.final-message h2 {
+  font-family: 'Dancing Script', cursive;
+  color: #d76da7;
+  font-size: 29px;
+}
+
+.final-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 30px;
+  color: #a36c9c;
+  font-size: 13px;
+}
+
+.replay-button {
+  margin: 30px auto 0;
+  border: 1px solid #e5a4ca;
+  color: #b56a9d;
+  background: #ffffff99;
+  border-radius: 30px;
+  padding: 12px 24px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.final-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.final-confetti span {
+  position: absolute;
+  top: -30px;
+  font-size: 22px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .final-surprise {
+    padding: 45px 12px;
+  }
+
+  .birthday-cake-container {
+    transform: scale(0.85);
+    margin: 10px auto;
+  }
+
+  .final-love-message {
+    font-size: 13px;
+    padding: 0 10px;
+  }
+
+  .final-message h2 {
+    font-size: 24px;
+  }
+
+  .wish-instruction {
+    font-size: 19px;
+  }
+}
+
+/* GLOBAL MUSIC PLAYER */
+
+.global-music-control {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.global-music-control .music-button {
+  pointer-events: auto;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 50px;
+  padding: 15px 28px;
+  white-space: nowrap;
+  box-shadow: 0 8px 25px rgba(210, 105, 165, 0.2);
+  transition: all 0.3s ease;
+}
+
+.global-music-control .music-button:hover {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+  .global-music-control {
+    bottom: 15px;
+  }
+
+  .global-music-control .music-button {
+    padding: 12px 22px;
+    font-size: 13px;
+  }
+}
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+}
+
+.screen-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+button {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+}
+
+button:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+button:focus-visible {
+  outline: 2px solid #d879b2;
+  outline-offset: 4px;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* Global layout fix */
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+.welcome {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: linear-gradient(
+    135deg,
+    #ffe0ef,
+    #f0dcff,
+    #e5caff
+  );
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.floating-hearts {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Mobile button interaction fix */
+.surprise-button,
+.continue-button,
+.replay-button,
+.make-wish-button {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.surprise-button:focus,
+.surprise-button:focus-visible,
+.continue-button:focus,
+.replay-button:focus,
+.make-wish-button:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.surprise-button:active {
+  transform: scale(0.96);
+}
+
+@media (max-width: 768px) {
+  .welcome {
+    min-height: 100svh;
+    padding: 45px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .welcome-content {
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+  }
+
+  .surprise-button {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+}
+
+/* Fix white space during mobile scrolling */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(
+    135deg,
+    #ffe0ef 0%,
+    #f0dcff 50%,
+    #dfc1ff 100%
+  );
+}
+
+body {
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+}
+
+#root,
+.app-container {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: linear-gradient(
+    135deg,
+    #ffe0ef 0%,
+    #f0dcff 50%,
+    #dfc1ff 100%
+  );
+}
+
+.welcome {
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  box-sizing: border-box;
+  background: linear-gradient(
+    135deg,
+    #ffe0ef 0%,
+    #f0dcff 50%,
+    #dfc1ff 100%
+  );
+}
+
+/* ===== LIGHTBOX ===== */
+.lightbox {
+  position: fixed; inset: 0; z-index: 10000;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(60, 20, 60, 0.82); backdrop-filter: blur(6px);
+  padding: 20px;
+}
+.lightbox figure {
+  max-width: min(92vw, 520px); background: #fff; padding: 14px 14px 18px;
+  border-radius: 14px; text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+.lightbox img { max-width: 100%; max-height: 68vh; border-radius: 8px; display: block; margin: 0 auto; }
+.lightbox figcaption { font-family: 'Dancing Script', cursive; font-size: 26px; color: #b85e94; margin-top: 12px; }
+.lightbox button {
+  margin-top: 10px; border: none; border-radius: 30px; padding: 8px 20px;
+  background: #f3b3d4; color: #7a2f62; cursor: pointer; font-weight: 600;
+}
+
+/* ===== REASONS SCREEN ===== */
+.reasons-screen {
+  position: relative; overflow: hidden; width: 100%;
+  min-height: 100vh; min-height: 100svh; padding: 50px 18px 110px;
+  display: flex; flex-direction: column; align-items: center;
+  background:
+    radial-gradient(circle at 15% 20%, #ffe0ef, transparent 40%),
+    radial-gradient(circle at 85% 75%, #d8c4ff, transparent 45%),
+    linear-gradient(135deg, #fce4ec, #eadcff, #ffe5f0);
+}
+.reasons-heading { position: relative; z-index: 2; text-align: center; color: #b86caa; margin-bottom: 28px; }
+.reasons-heading p { font-size: 11px; letter-spacing: 4px; font-weight: 600; margin: 10px 0; color: #a16c99; }
+.reasons-heading h1 { font-family: 'Dancing Script', cursive; font-size: clamp(36px, 8vw, 62px); color: #7a2f62; line-height: 1.2; }
+.reasons-heading h1 span { color: #e0589b; }
+.reasons-grid {
+  position: relative; z-index: 2; width: 100%; max-width: 760px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px;
+}
+.reason-card {
+  min-height: 110px; border: 2px solid #f3b3d4; border-radius: 20px; cursor: pointer;
+  background: rgba(255, 255, 255, 0.75); color: #7a2f62; padding: 16px;
+  font-family: 'Dancing Script', cursive; font-size: 22px; line-height: 1.3;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  box-shadow: 0 8px 25px rgba(210, 105, 165, 0.15);
+}
+.reason-card.open { background: linear-gradient(135deg, #fff, #ffe5f0); }
+.reason-card small { display: block; font-family: 'Poppins', sans-serif; font-size: 11px; color: #a16c99; }
+.reasons-next { position: relative; z-index: 2; margin-top: 30px; }
+.reasons-next:disabled { cursor: not-allowed; }
+
+/* ===== FINAL SCREEN EXTRAS ===== */
+.candle-smoke { position: absolute; top: -34px; left: -4px; font-size: 20px; pointer-events: none; }
+.mic-blow-button {
+  display: block; margin: 14px auto 0; background: none; border: none; cursor: pointer;
+  color: #a36c9c; font-size: 14px; text-decoration: underline; position: relative; z-index: 3;
+}
+.mic-hint { text-align: center; color: #a36c9c; font-size: 14px; margin-top: 14px; position: relative; z-index: 3; }
+.days-counter { font-family: 'Dancing Script', cursive; font-size: 26px; color: #b85e94; margin: 6px 0 12px; }
+.burst-layer { position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+.burst-piece { position: absolute; left: 50%; top: 45%; }

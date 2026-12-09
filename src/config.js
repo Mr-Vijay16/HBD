@@ -1,0 +1,37 @@
+// ✏️ EDIT EVERYTHING PERSONAL HERE – no need to touch the components.
+
+// Builds a correct URL for files inside /public, both locally ("/")
+// and on GitHub Pages ("/birthday/"). NEVER write "public/..." in src paths.
+export const asset = (path) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+
+export const SONG = asset("music/Maha_btd_song.mp3");
+
+export const NAME = "Maha";
+
+// Birthday date, used for the live "days since" counter on the final screen.
+// Put her real birth date (YYYY-MM-DD) or set to null to hide the counter.
+export const BIRTH_DATE = null; // e.g. "2003-12-09"
+
+// Photos live in /public/images. Edit captions freely.
+export const PHOTOS = [
+  { id: 1, file: "images/maha1.jpg", caption: "My little world 🌎", rotation: -5 },
+  { id: 2, file: "images/maha2.jpg", caption: "Simply wonderful", rotation: 4 },
+  { id: 3, file: "images/maha3.jpg", caption: "My favourite smile", rotation: -3 },
+  { id: 4, file: "images/maha4.jpg", caption: "Forever special", rotation: 5 },
+  { id: 5, file: "images/maha5.jpg", caption: "A cute moment", rotation: -4 },
+  { id: 6, file: "images/maha6.jpg", caption: "My little happiness", rotation: 3 },
+  { id: 7, file: "images/maha7.jpg", caption: "Your lovely charm", rotation: -5 },
+  { id: 8, file: "images/maha8.jpg", caption: "Always special", rotation: 4 },
+];
+
+// New screen: "Reasons you're special". Replace with real, personal reasons –
+// inside jokes and tiny details make this the most loved part.
+export const REASONS = [
+  "Your smile can fix my worst day.",
+  "The way you care about the little things.",
+  "Your laugh – I could listen to it forever.",
+  "You make ordinary moments feel special.",
+  "You are kind, even when nobody is watching.",
+  "Simply because you are you.",
+];
