@@ -13,7 +13,7 @@ export default function Letter({ onContinue }) {
   const [isOpen, setIsOpen] = useState(false);
 
   const wishes = [
-    "Happy Birthday, Maha! ❤️",
+    "Happy Birthday ❤️",
     "We don't get to spend much time together, but somehow the little time we do have means a lot to me.",
     "Most of our moments are just us on a bike ride, nothing fancy. But those rides are some of my favourite parts of my days.",
     "My most beautiful memory is the day I came to pick you up after your NEET exam. You were tired, and I was just happy to see you come out. That day, I felt really proud of you.",
@@ -138,7 +138,7 @@ export default function Letter({ onContinue }) {
                 A SPECIAL DAY · JUST FOR YOU
               </p>
 
-              <h2>Hey Maha,</h2>
+              <h2>Hey Dear,</h2>
 
               <div className="letter-message">
                 {wishes.map((wish, index) => (
