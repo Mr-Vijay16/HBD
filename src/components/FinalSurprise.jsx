@@ -261,9 +261,7 @@ export default function FinalSurprise() {
               
             </p>
 
-            <VoiceMessage />
-
-            <ReplyButton />
+            
 
             <motion.div
               className="final-love"
@@ -280,6 +278,10 @@ export default function FinalSurprise() {
             )}
 
             <h2>With all my love, always. 💌</h2>
+
+            <VoiceMessage />
+
+            <ReplyButton />
 
             <div className="final-footer">
               <Gift size={17} />

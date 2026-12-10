@@ -23,7 +23,7 @@ export default function VoiceMessage() {
     }
 
     try {
-      if (song) song.volume = 0.2; // lower the song so she hears you
+      if (song) song.volume = 0.1; // lower the song so she hears you
       voice.onended = () => {
         setPlaying(false);
         const s = getSong();
@@ -55,7 +55,7 @@ export default function VoiceMessage() {
       transition={playing ? {} : { duration: 1.8, repeat: Infinity }}
     >
       {playing ? <Pause size={18} /> : <Mic size={18} />}
-      {playing ? "Pause voice message" : "Press to hear me 💗"}
+      {playing ? "Click again to Pause" : "Press to hear me 💗"}
     </motion.button>
   );
 }
