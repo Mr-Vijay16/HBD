@@ -6,7 +6,15 @@ export const asset = (path) =>
   `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
 
 export const SONG = asset("music/Maha_btd_song.mp3");
+export const VOICE = asset("music/voice.mp3");
 
+
+// Option A: your number with country code, no + and no spaces, e.g. "919876543210"
+// Option B: leave it as "" and she will pick your chat herself.
+export const REPLY_NUMBER = "919121359484";
+
+// The message that will be typed for her. She can edit it before sending.
+export const REPLY_TEXT = "Thank you for the surprise, I loved it 💗";
 export const NAME = "Maha";
 
 // Birthday date, used for the live "days since" counter on the final screen.
@@ -35,6 +43,7 @@ export const REASONS = [
   "One day you will make your parents so proud.",
   "Our phone calls make my whole day special.",
 ];
+
 
 // The surprise stays locked until this exact moment (India time, +05:30).
 // Set to null to turn the countdown off.

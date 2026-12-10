@@ -2411,3 +2411,35 @@ body {
   border-color: #e879aa;
   box-shadow: 0 0 25px rgba(232, 121, 170, 0.45);
 }
+
+
+
+
+
+
+/* ===== VOICE MESSAGE BUTTON ===== */
+.voice-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px auto;
+  padding: 13px 26px;
+  border: 2px solid #f3b3d4;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #a3377a;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(210, 105, 165, 0.2);
+}
+
+/* leave room for the floating Play Song button */
+.final-message {
+  padding-bottom: 120px;
+}
+
+a.voice-button {
+  text-decoration: none;
+}

@@ -3,6 +3,9 @@ import { useState, useRef, useEffect } from "react";
 import { BIRTH_DATE } from "../config";
 import { motion, AnimatePresence } from "framer-motion";
 import { Heart, Sparkles, Gift, PartyPopper } from "lucide-react";
+import VoiceMessage from "./VoiceMessage";
+
+import ReplyButton from "./ReplyButton";
 
 const BURST = ["💗", "💕", "✨", "🌸", "💖", "🎉", "🎈", "🦋"];
 
@@ -253,6 +256,14 @@ export default function FinalSurprise() {
               I hope this year brings you everything you wish for,
               and a few surprises you didn't expect.
             </p>
+
+                        <p className="final-love-message">
+              
+            </p>
+
+            <VoiceMessage />
+
+            <ReplyButton />
 
             <motion.div
               className="final-love"
