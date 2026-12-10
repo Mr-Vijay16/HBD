@@ -29,40 +29,37 @@ const fadeUp = (delay) => ({
   transition: { delay, duration: 0.8 },
 });
 
+const BURST = [0, 60, 120, 180, 240, 300].map((deg) => ({
+  x: Math.cos((deg * Math.PI) / 180) * 55,
+  y: Math.sin((deg * Math.PI) / 180) * 55,
+}));
+
 function PhotoCard({ photo, index, onOpen }) {
   const [imageError, setImageError] = useState(false);
+  const [revealed, setRevealed] = useState(false);
+
+  const handleClick = () => {
+    if (!revealed) setRevealed(true);
+    else onOpen(photo);
+  };
 
   return (
     <motion.div
       className="polaroid-card"
-      initial={{
-        opacity: 0,
-        y: 100,
-        scale: 0.3,
-        rotate: 0,
-      }}
-      animate={{
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        rotate: photo.rotation,
-      }}
+      initial={{ opacity: 0, y: 100, scale: 0.3, rotate: 0 }}
+      animate={{ opacity: 1, y: 0, scale: 1, rotate: photo.rotation }}
       transition={{
         type: "spring",
         stiffness: 85,
         damping: 12,
-        delay: index * 0.3,
+        delay: index * 0.15,
       }}
-      onClick={() => onOpen(photo)}
-      style={{ cursor: "zoom-in" }}
-      whileHover={{
-        scale: 1.07,
-        rotate: 0,
-        y: -10,
-        zIndex: 5,
-      }}
+      onClick={handleClick}
+      style={{ cursor: "pointer" }}
+      whileHover={{ scale: 1.05, rotate: 0, y: -6, zIndex: 5 }}
+      whileTap={{ scale: 0.96 }}
     >
-      <div className="photo-frame">
+      <div className={`photo-frame ${revealed ? "" : "photo-hidden"}`}>
         {!imageError ? (
           <img
             src={asset(photo.file)}
@@ -76,10 +73,28 @@ function PhotoCard({ photo, index, onOpen }) {
             <small>{`maha${index + 1}.jpg`}</small>
           </div>
         )}
+
+        <div className="reveal-cover">
+          <Heart size={30} fill="#e879aa" color="#e879aa" />
+          <span>TAP TO REVEAL</span>
+        </div>
       </div>
 
+      {revealed &&
+        BURST.map((b, i) => (
+          <motion.span
+            key={i}
+            className="photo-burst"
+            initial={{ x: 0, y: 0, opacity: 1, scale: 0.4 }}
+            animate={{ x: b.x, y: b.y, opacity: 0, scale: 1.3 }}
+            transition={{ duration: 0.9, ease: "easeOut" }}
+          >
+            💗
+          </motion.span>
+        ))}
+
       <div className="polaroid-caption">
-        {photo.caption}
+        {revealed ? photo.caption : "A little surprise"}
         <Heart size={14} fill="#e879aa" color="#e879aa" />
       </div>
     </motion.div>

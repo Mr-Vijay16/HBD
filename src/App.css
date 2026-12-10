@@ -2256,3 +2256,64 @@ body {
   0%   { box-shadow: 0 0 0 0 rgba(232, 121, 170, 0.6); }
   100% { box-shadow: 0 0 0 22px rgba(232, 121, 170, 0); }
 }
+/* ===== TAP TO REVEAL PHOTOS ===== */
+.polaroid-card {
+  position: relative;
+}
+
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.photo-frame img {
+  transition: filter 0.9s ease, transform 0.9s ease;
+}
+
+.photo-hidden img {
+  filter: blur(18px) brightness(1.08);
+  transform: scale(1.15);
+}
+
+.reveal-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 214, 235, 0.8),
+    rgba(222, 200, 255, 0.8)
+  );
+  color: #b85e94;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+}
+
+.photo-frame:not(.photo-hidden) .reveal-cover {
+  opacity: 0;
+}
+
+.photo-hidden .reveal-cover svg {
+  animation: tapPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes tapPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+.photo-burst {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  font-size: 16px;
+  pointer-events: none;
+  z-index: 6;
+}
