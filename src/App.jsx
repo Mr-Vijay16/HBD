@@ -8,7 +8,8 @@ import Gallery from "./components/Gallery";
 import Letter from "./components/Letter";
 import FinalSurprise from "./components/FinalSurprise";
 import Reasons from "./components/Reasons";
-import { SONG } from "./config";
+import Countdown from "./components/Countdown";
+import { SONG, UNLOCK_AT } from "./config";
 
 import "./App.css";
 
@@ -122,8 +123,17 @@ function BirthdayReveal({ onContinue }) {
   );
 }
 
+
+const isLocked = () => {
+  if (!UNLOCK_AT) return false;
+  if (new URLSearchParams(window.location.search).has("preview")) return false;
+  return Date.now() < new Date(UNLOCK_AT).getTime();
+};
+
 function App() {
-  const [currentScreen, setCurrentScreen] = useState("welcome");
+  const [currentScreen, setCurrentScreen] = useState(() =>
+  isLocked() ? "countdown" : "welcome"
+);
   const [isPlaying, setIsPlaying] = useState(false);
   const [musicStarted, setMusicStarted] = useState(false);
 
@@ -197,6 +207,19 @@ function App() {
       {/* WELCOME AND BIRTHDAY SCREENS */}
 
       <AnimatePresence mode="wait">
+
+        {currentScreen === "countdown" && (
+  <motion.div
+    key="countdown"
+    className="screen-wrapper"
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    exit={{ opacity: 0 }}
+    transition={{ duration: 0.8 }}
+  >
+    <Countdown onUnlock={() => setCurrentScreen("welcome")} />
+  </motion.div>
+)}
 
         {currentScreen === "welcome" && (
           <motion.div

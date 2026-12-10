@@ -35,3 +35,7 @@ export const REASONS = [
   "One day you will make your parents so proud.",
   "Our phone calls make my whole day special.",
 ];
+
+// The surprise stays locked until this exact moment (India time, +05:30).
+// Set to null to turn the countdown off.
+export const UNLOCK_AT = "2026-12-12T00:00:00+05:30";

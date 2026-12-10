@@ -2330,3 +2330,84 @@ html,
 body {
   overscroll-behavior-y: none;
 }
+/* ===== COUNTDOWN LOCK SCREEN ===== */
+.countdown-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 18px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 20% 20%, #ffe2f0, transparent 40%),
+    radial-gradient(circle at 80% 80%, #dcd0ff, transparent 45%),
+    linear-gradient(135deg, #fce4ec, #eadcff, #ffe5f0);
+}
+
+.countdown-content { max-width: 560px; width: 100%; }
+.countdown-icon { color: #bd65ac; }
+.countdown-small {
+  margin: 14px 0; font-size: 11px; letter-spacing: 4px;
+  font-weight: 600; color: #a16c99;
+}
+.countdown-content h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(42px, 11vw, 70px); color: #7a2f62; line-height: 1.15;
+}
+.countdown-content h1 span { color: #e0589b; }
+.countdown-text { margin: 16px 0 28px; color: #7d5a78; line-height: 1.7; font-size: 15px; }
+
+.countdown-boxes {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+}
+.countdown-box {
+  background: rgba(255, 255, 255, 0.75);
+  border: 2px solid #f3b3d4; border-radius: 16px; padding: 14px 4px;
+  box-shadow: 0 8px 22px rgba(210, 105, 165, 0.15);
+}
+.countdown-box strong { display: block; font-size: clamp(24px, 7vw, 36px); color: #b8498a; }
+.countdown-box span { font-size: 11px; letter-spacing: 1px; color: #a16c99; }
+
+/* ===== COUNTDOWN ANIMATIONS ===== */
+.countdown-screen {
+  position: relative;
+  overflow: hidden;
+}
+
+.countdown-content {
+  position: relative;
+  z-index: 2;
+}
+
+.countdown-hearts span {
+  position: absolute;
+  bottom: -40px;
+  opacity: 0;
+  pointer-events: none;
+  animation: countdownHeartRise 9s linear infinite;
+}
+
+@keyframes countdownHeartRise {
+  0%   { transform: translateY(0) scale(0.8); opacity: 0; }
+  15%  { opacity: 0.8; }
+  100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+}
+
+.countdown-box.live {
+  animation: countdownBoxPulse 1s ease-in-out infinite;
+}
+
+@keyframes countdownBoxPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
+
+.countdown-box.hurry strong {
+  color: #e0407f;
+}
+
+.countdown-box.hurry {
+  border-color: #e879aa;
+  box-shadow: 0 0 25px rgba(232, 121, 170, 0.45);
+}
