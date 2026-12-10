@@ -2317,3 +2317,16 @@ body {
   pointer-events: none;
   z-index: 6;
 }
+/* ===== REMOVE EXTRA PAGE HEIGHT (NO SCROLL WHEN CONTENT FITS) ===== */
+html,
+html body,
+html body #root,
+html body .app-container {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+html,
+body {
+  overscroll-behavior-y: none;
+}
