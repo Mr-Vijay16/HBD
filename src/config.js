@@ -4,7 +4,7 @@
 export const asset = (path) =>
   `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
 
-export const SONG = asset("music/ShardsOfDream.mp3");
+export const SONG = asset("music/Music.mp3");
 export const VOICE = asset("music/voice.mp3");
 
 

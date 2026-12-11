@@ -163,7 +163,8 @@ export default function Gallery({ onContinue, onStartMusic }) {
 
 <motion.p className="music-intro-description" {...fadeUp(1.3)}>
   Before the memories begin, I want you to hear
-  something. Turn up the volume and smile for me.
+  something. I know you don't like music, but this
+  time, listen for me 😁
 </motion.p>
 
             <motion.button
