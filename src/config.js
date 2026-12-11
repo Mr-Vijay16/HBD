@@ -46,4 +46,4 @@ export const REASONS = [
 
 // The surprise stays locked until this exact moment (India time, +05:30).
 // Set to null to turn the countdown off.
-export const UNLOCK_AT = new Date(Date.now() + 3 * 1000).toISOString();
+export const UNLOCK_AT = "2026-12-12T00:00:00+05:30";
